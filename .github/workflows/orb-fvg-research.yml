@@ -1,0 +1,31 @@
+name: ORB FVG Annual Research
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/trader-pro-terminal-paper
+    paths:
+      - orb_fvg_research.py
+      - .github/workflows/orb-fvg-research.yml
+permissions:
+  contents: read
+concurrency:
+  group: orb-fvg-research
+  cancel-in-progress: false
+jobs:
+  historical-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pandas numpy requests
+      - run: python orb_fvg_research.py --self-test
+      - run: python orb_fvg_research.py --start 2025-11-01 --end 2026-11-01 --capital 250
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orb-fvg-annual-research
+          path: research_output/
+          retention-days: 30
