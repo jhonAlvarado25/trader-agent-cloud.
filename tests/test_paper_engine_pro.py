@@ -27,9 +27,11 @@ class PaperEngineTests(unittest.TestCase):
             evidence="VALIDA",timeframe="2h",min_notional_usdt=5,
         )
 
-    def test_risk_never_exceeds_1_2pct_and_no_margin(self):
+    def test_risk_never_exceeds_2pct_and_no_margin(self):
         trade=self.enter()
         self.assertEqual(trade["status"],"OPEN")
+        self.assertEqual(RISK_FRACTION,0.02)
+        self.assertAlmostEqual(trade["risk_budget_usdt"],0.60,places=8)
         self.assertLessEqual(trade["estimated_stop_loss_usdt"],30*RISK_FRACTION+1e-9)
         self.assertLessEqual(trade["committed_usdt"],30+1e-9)
         self.assertEqual(trade["source"],"VALIDATED")

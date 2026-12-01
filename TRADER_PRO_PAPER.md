@@ -60,7 +60,7 @@ https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deplo
 
 | Control | Valor inicial |
 | --- | --- |
-| Riesgo objetivo por operación | 1,20% de patrimonio virtual |
+| Riesgo objetivo por operación | 2,00% de patrimonio virtual |
 | Límite de pérdida diaria | 2,40% de capital PAPER inicial |
 | Drawdown máximo para nuevas entradas | 6% |
 | Nuevas entradas por día UTC | 1 |
@@ -72,7 +72,7 @@ https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deplo
 
 **Advertencias:**
 
-- La cifra del 1,20% es una **estimación al Stop**, no una garantía.
+- La cifra del 2,00% es una **estimación al Stop**, no una garantía.
   Un gap puede generar pérdidas mayores, y el simulador lo registra.
 - En una vela donde aparecen tanto SL como TP, se toma el SL por
   criterio conservador; no se inventa el orden intravela.

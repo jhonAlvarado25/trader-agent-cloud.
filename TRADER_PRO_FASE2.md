@@ -109,7 +109,7 @@ comportamiento de Fase 1.
 ## Controles conservados
 
 - Solo Spot LONG, posiciones **simuladas**, sin apalancamiento.
-- Pérdida objetivo por Stop ≤ **1,20%** del patrimonio PAPER estimado,
+- Pérdida objetivo por Stop ≤ **2,00%** del patrimonio PAPER estimado,
   incluyendo comisión y deslizamiento supuestos.
 - Una posición virtual abierta a la vez.
 - Una nueva entrada virtual por día UTC.

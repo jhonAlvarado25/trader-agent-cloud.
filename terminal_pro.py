@@ -211,7 +211,7 @@ with st.sidebar:
         "Capital virtual al reiniciar (USDT)",
         min_value=10.0,max_value=100000.0,value=30.0,step=5.0
     )
-    st.caption("Riesgo: 1,20% · Pérdida diaria máxima: 2,40% del capital inicial · Drawdown: 6%.")
+    st.caption("Riesgo: 2,00% · Pérdida diaria máxima: 2,40% del capital inicial · Drawdown: 6%.")
     st.caption("Una entrada por día UTC · Una posición abierta · Solo Spot LONG")
     if REMOTE:
         st.success("PostgreSQL persistente configurado · operaciones PAPER compartidas con el worker.")
@@ -460,7 +460,7 @@ agent_cards=[
     ("SCANNER","Escáner público de 10 activos","BAJO DEMANDA"),
     ("MARKET CHECK","Datos, volatilidad y elegibilidad","EN VALIDACIÓN"),
     ("STRATEGY","V4.2 + Fibonacci + estadística","BAJO DEMANDA"),
-    ("SIZER","Stop, costos y riesgo 1,2%","ACTIVO"),
+    ("SIZER","Stop, costos y riesgo 2%","ACTIVO"),
     ("PAPER EXECUTOR","Solo órdenes simuladas","PAPER"),
     ("LOGGER & EQUITY","PostgreSQL y auditoría" if REMOTE else "SQLite local y auditoría","ACTIVO"),
 ]
@@ -606,7 +606,7 @@ with tab_trade:
         )
         st.caption(
             "El motor recalcula la cantidad exacta incluyendo comisión de entrada, salida y slippage "
-            "y no deja superar el 1,2% estimado de pérdida al Stop."
+            "y no deja superar el 2% estimado de pérdida al Stop."
         )
     if st.button(
         "Registrar compra PAPER (sin dinero real)",
@@ -732,7 +732,7 @@ with st.expander("Reiniciar laboratorio PAPER (borra únicamente datos virtuales
 
 st.caption(
     "Trader Agent Pro Terminal · PREVIEW de la rama de desarrollo. "
-    "Riesgo 1,2% estimado (no garantizado frente a gaps) · "
+    "Riesgo 2% estimado (no garantizado frente a gaps) · "
     "Persistencia PostgreSQL opcional, worker programado sin garantías de tiempo real · "
     "No automatiza trading real ni sustituye la validación del broker."
 )

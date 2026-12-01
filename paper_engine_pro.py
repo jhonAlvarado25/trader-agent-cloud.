@@ -14,7 +14,7 @@ from typing import Mapping, Sequence
 
 from paper_pg_backend import connect_paper
 
-RISK_FRACTION = 0.012
+RISK_FRACTION = 0.02
 DAILY_LOSS_LIMIT = 0.024
 MAX_DRAWDOWN = 0.06
 FEE_FRACTION = 0.001

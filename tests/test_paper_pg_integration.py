@@ -33,7 +33,8 @@ class PostgresPaperIntegrationTests(unittest.TestCase):
         )
         snap=paper_snapshot(self.url)
         self.assertEqual(len(snap["open_trades"]),1)
-        self.assertLessEqual(trade["estimated_stop_loss_usdt"],0.36+1e-9)
+        self.assertAlmostEqual(trade["risk_budget_usdt"],0.60,places=6)
+        self.assertLessEqual(trade["estimated_stop_loss_usdt"],0.60+1e-7)
 
         with self.assertRaises(PaperRiskBlocked):
             paper_enter(
