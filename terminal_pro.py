@@ -476,6 +476,34 @@ st.subheader("Live Flow · SCAN → CHECK → SIZE → PAPER → LOG")
 tab_scan,tab_trade,tab_log=st.tabs(["Escáner & validación","Simulador PAPER","Equity & journal"])
 
 with tab_scan:
+    with st.expander("ORB–FVG Colombia · 07:00 y 18:00 · 3:1", expanded=True):
+        from orb_fvg_co import current_sessions, replay, SYMBOLS
+        st.caption("Experimental, solo señales y replay histórico. Spot LONG; sin órdenes. Ventana de entrada de 2 horas por sesión. TP neto 3R con costos supuestos.")
+        orb_symbol=st.selectbox("Activo ORB–FVG", SYMBOLS, key="orb_co_symbol")
+        if st.button("Evaluar sesiones de hoy (Colombia)", key="orb_co_scan"):
+            try:
+                d=get_klines(orb_symbol,"1m",1500)
+                st.session_state["orb_co_scan_result"]=(orb_symbol,current_sessions(d,datetime.now(timezone.utc)))
+            except Exception as exc:
+                st.error(f"Datos ORB no disponibles: {type(exc).__name__}")
+        saved=st.session_state.get("orb_co_scan_result")
+        if saved and saved[0]==orb_symbol:
+            st.caption("Resultado al pulsar el botón; no constituye una orden ni una señal vigente automática.")
+            st.dataframe(pd.DataFrame(saved[1]),hide_index=True,use_container_width=True)
+        if st.button("Replay histórico: 7 días completos",key="orb_co_backtest"):
+            try:
+                d=get_klines(orb_symbol,"1m",8*1440)
+                rows=replay(d,datetime.now(timezone.utc),days=7)
+                st.session_state["orb_co_replay_result"]=(orb_symbol,rows)
+            except Exception as exc:
+                st.error(f"Replay no disponible: {type(exc).__name__}")
+        historical=st.session_state.get("orb_co_replay_result")
+        if historical and historical[0]==orb_symbol:
+            rows=historical[1]
+            completed=[r for r in rows if r["status"]=="SIMULADA"]
+            st.write(f"Operaciones independientes: {len(completed)} de {len(rows)} sesiones · R netas: {sum(r['net_r'] for r in completed):+.2f}")
+            st.caption("Entrada en siguiente apertura de 1m, SL primero si coinciden, cierre a 4h. No es simulación de cartera ni prueba estadística de rentabilidad.")
+            st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
     st.caption(
         "El escáner rápido identifica condiciones técnicas, NO recomienda ejecutar órdenes por sí solo. "
         "La validación profunda V4.2 usa el backtest y el Risk Engine."
