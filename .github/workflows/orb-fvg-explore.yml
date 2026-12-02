@@ -1,0 +1,28 @@
+name: ORB FVG Filter Exploration
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/trader-pro-terminal-paper
+    paths:
+      - orb_fvg_explore.py
+      - .github/workflows/orb-fvg-explore.yml
+permissions:
+  contents: read
+jobs:
+  exploratory-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pandas numpy requests
+      - run: python orb_fvg_research.py --self-test
+      - run: python orb_fvg_explore.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orb-fvg-filter-exploration
+          path: orb_exploration_output/
+          retention-days: 30
