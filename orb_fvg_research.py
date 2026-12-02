@@ -47,7 +47,7 @@ def archive_month(symbol, month, cache):
         members=[n for n in z.namelist() if n.endswith(".csv")]
         if len(members)!=1: raise ValueError("Expected one CSV")
         with z.open(members[0]) as f:
-            frame=pd.read_csv(f,names=COLS,usecols=[0,1,2,3,4,6])
+            frame=pd.read_csv(f,names=COLS,usecols=[0,1,2,3,4,5,6])
     for col in ("open_time","close_time"):
         vals=pd.to_numeric(frame[col],errors="raise").astype("int64")
         unit="us" if vals.iloc[0]>=10**15 else "ms"
