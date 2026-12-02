@@ -1,0 +1,58 @@
+name: Trader Pro V2 Telegram Monitor
+on:
+  push:
+    branches: [main]
+    paths:
+      - trader_pro_v2_alerts.py
+      - trader_pro_v2_orb.py
+      - tests/test_trader_pro_v2_alerts.py
+      - .github/workflows/trader-pro-v2-telegram.yml
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Scan public market or send a connectivity test"
+        type: choice
+        options: [scan, test]
+        default: scan
+  schedule:
+    - cron: "*/5 0,12,13,23 * * *"
+    - cron: "7,22,37,52 1-11,14-22 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: trader-pro-v2-telegram
+  cancel-in-progress: false
+jobs:
+  public-market-monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "pandas>=2.1,<3" "requests>=2.31,<3" tzdata
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_trader_pro_v2_alerts.py' -v
+      - uses: actions/cache/restore@v4
+        with:
+          path: .state/trader_pro_v2_notifications.json
+          key: trader-pro-v2-notify-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: trader-pro-v2-notify-
+      - name: Scan public market
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'scan')
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python trader_pro_v2_alerts.py
+      - name: Telegram connectivity test
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'test')
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python trader_pro_v2_alerts.py --test-telegram
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.state/trader_pro_v2_notifications.json') != ''
+        with:
+          path: .state/trader_pro_v2_notifications.json
+          key: trader-pro-v2-notify-${{ github.run_id }}-${{ github.run_attempt }}
