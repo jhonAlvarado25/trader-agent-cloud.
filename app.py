@@ -1,4 +1,13 @@
 from __future__ import annotations
+
+# OWNER HOLD: 2026-12-15. Keep before all market/DB imports and autorefresh.
+from pathlib import Path as _PausePath
+if _PausePath(__file__).with_name("TRADER_SERVICES_PAUSED.md").exists():
+    import streamlit as _paused_st
+    _paused_st.title("Trader Agent — Servicio suspendido")
+    _paused_st.info("Suspendido por orden del propietario hasta nueva autorización. No se consulta el mercado ni se ejecutan operaciones.")
+    _paused_st.stop()
+
 import math
 import pandas as pd
 import plotly.graph_objects as go
